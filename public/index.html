@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth System - Login / Register</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f6f7fb; }
+    .wrap { max-width: 900px; margin: 40px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 16px; font-size: 22px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    label { display: block; font-size: 13px; margin: 10px 0 6px; }
+    input { width: 100%; padding: 10px; border: 1px solid #d9dbe3; border-radius: 10px; outline: none; }
+    input:focus { border-color: #8aa5ff; box-shadow: 0 0 0 3px rgba(138,165,255,0.25); }
+    button { margin-top: 12px; width: 100%; padding: 11px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: #2f6fed; color: white; }
+    .btn-secondary { background: #111827; color: white; }
+    .msg { margin-top: 12px; padding: 10px; border-radius: 10px; display: none; }
+    .msg.success { display: block; background: #ecfdf3; color: #03543f; border: 1px solid #a7f3d0; }
+    .msg.error { display: block; background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    .small { font-size: 12px; color: #6b7280; margin-top: 8px; }
+    .footer { margin-top: 14px; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Authentication System</h1>
+
+    <!-- Global message area -->
+    <div id="globalMsg" class="msg"></div>
+
+    <div class="grid">
+      <!-- LOGIN -->
+      <div class="card">
+        <h2>Login</h2>
+        <form id="loginForm" autocomplete="on">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" required />
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" required />
+
+          <button class="btn-primary" type="submit">Log In</button>
+          <div class="small">After successful login, you'll be redirected to the welcome page.</div>
+        </form>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="card">
+        <h2>Register</h2>
+        <form id="registerForm" autocomplete="on">
+          <label for="regUsername">Username</label>
+          <input id="regUsername" name="username" type="text" required />
+
+          <label for="regPassword">Password</label>
+          <input id="regPassword" name="password" type="password" minlength="6" required />
+
+          <label for="regPassword2">Confirm Password</label>
+          <input id="regPassword2" name="password2" type="password" minlength="6" required />
+
+          <button class="btn-secondary" type="submit">Create Account</button>
+          <div class="small">Password must be at least 6 characters.</div>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer">
+      Tip: If you see a network error, verify your backend endpoints exist at <code>../backend/login.php</code> and <code>../backend/register.php</code>.
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

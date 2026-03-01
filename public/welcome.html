@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f7fb; margin: 0; }
+    .wrap { max-width: 700px; margin: 60px auto; padding: 0 16px; }
+    .card { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { margin: 0 0 14px; color: #374151; }
+    button { padding: 10px 14px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 600; background: #111827; color: white; }
+    .msg { margin-top: 12px; padding: 10px; border-radius: 10px; display: none; }
+    .msg.error { display: block; background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 id="welcomeTitle">Welcome!</h1>
+      <p id="welcomeText">You are logged in.</p>
+
+      <button id="logoutBtn">Logout</button>
+
+      <div id="errMsg" class="msg error"></div>
+    </div>
+  </div>
+
+  <script>
+    function showError(msg) {
+      const el = document.getElementById('errMsg');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // Read username from localStorage
+    const username = localStorage.getItem('auth_username');
+    if (!username) {
+      // If user tries to access welcome directly without login
+      showError('You are not logged in. Redirecting to login...');
+      setTimeout(() => window.location.href = 'index.html', 900);
+    } else {
+      document.getElementById('welcomeTitle').textContent = `Welcome, ${username}!`;
+      document.getElementById('welcomeText').textContent = 'Login successful. You can now continue using the application.';
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('auth_username');
+      localStorage.removeItem('auth_token'); // if you later add tokens
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
